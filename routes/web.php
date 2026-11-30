@@ -10,3 +10,5 @@ Route::get('/', function () {
 Route::post('/contact', [ContactController::class, 'store'])
     // ->middleware('throttle:5,10')
     ->name('contact.store');
+
+require __DIR__.'/admin.php';

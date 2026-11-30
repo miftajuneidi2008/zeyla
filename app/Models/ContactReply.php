@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class ContactReply extends Model
+{
+    protected $fillable = [
+        'contact_id',
+        'user_id',
+        'subject',
+        'body',
+    ];
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
+    }
+
+    /** The admin who sent the reply. */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}

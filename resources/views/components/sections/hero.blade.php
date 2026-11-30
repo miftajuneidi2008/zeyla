@@ -14,7 +14,7 @@
 
     <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
 
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 pl-1">
             <p data-hero-item class="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white py-1.5 pl-3 pr-4 text-[13px] font-medium text-slate-600 shadow-sm">
                 <span class="relative flex size-2" aria-hidden="true">
                     <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-teal opacity-50"></span>
