@@ -65,12 +65,12 @@
                                         {{ $service['outcome'] }}
                                     </p>
 
-                                    {{-- Whole card is clickable through this one link --}}
-                                    <a href="#contact" data-service="{{ $service['slug'] }}"
-                                       class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-brand-teal-dark after:absolute after:inset-0 after:content-[''] hover:text-navy focus:outline-none">
-                                        <span>Ask about this service<span class="sr-only">: {{ $service['name'] }}</span></span>
+                                    {{-- Whole card is clickable through this one button, which opens the service modal --}}
+                                    <button type="button" data-service-open="{{ $service['slug'] }}" aria-haspopup="dialog"
+                                       class="mt-auto inline-flex cursor-pointer items-center gap-2 pt-6 text-left text-sm font-semibold text-brand-teal-dark after:absolute after:inset-0 after:content-[''] hover:text-navy focus:outline-none">
+                                        <span>See about this service<span class="sr-only">: {{ $service['name'] }}</span></span>
                                         <x-icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                    </a>
+                                    </button>
                                 </div>
 
                                 <span class="svc-spot pointer-events-none absolute inset-0" aria-hidden="true"></span>
@@ -81,4 +81,62 @@
             @endforeach
         </div>
     </div>
+    {{-- Service detail modal. Content for each service sits in an inert <template>; js/sections/services.js copies the chosen one into the dialog --}}
+    <dialog id="service-modal" aria-labelledby="service-modal-title"
+            class="svc-modal m-auto w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden rounded-3xl bg-white p-0 text-left shadow-2xl shadow-navy/30 ring-1 ring-slate-900/10 backdrop:bg-navy-deep/60">
+        <div class="relative">
+            <button type="button" data-modal-close aria-label="Close"
+                    class="absolute right-4 top-4 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-slate-100 text-ink transition-colors hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal">
+                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div data-modal-body class="max-h-[88vh] overflow-y-auto overscroll-contain"></div>
+        </div>
+    </dialog>
+
+    @foreach (config('zeyla.services') as $service)
+        <template id="svc-detail-{{ $service['slug'] }}">
+            <div class="px-6 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10">
+                <p class="eyebrow">{{ $service['category'] }}</p>
+                <h3 id="service-modal-title" class="mt-4 pr-10 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">{{ $service['name'] }}</h3>
+                <p class="mt-4 text-lg leading-relaxed text-slate-600">{{ $service['details']['overview'] }}</p>
+
+                <h4 class="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">What is included</h4>
+                <ul class="mt-4 space-y-3">
+                    @foreach ($service['details']['includes'] as $item)
+                        <li class="flex items-start gap-3 leading-snug text-slate-700">
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-teal/10 text-brand-teal-dark" aria-hidden="true">
+                                <x-icon name="check" class="size-3 stroke-[2.5]" />
+                            </span>
+                            {{ $item }}
+                        </li>
+                    @endforeach
+                </ul>
+
+                <div class="mt-8 grid gap-4 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-900/[0.06] sm:grid-cols-2 sm:gap-6">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Best for</p>
+                        <p class="mt-2 leading-snug text-ink">{{ $service['details']['best_for'] }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">The result</p>
+                        <p class="mt-2 leading-snug text-ink">{{ $service['outcome'] }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <a href="#contact" data-modal-cta
+                       class="group inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pl-6 pr-1.5 font-semibold text-white transition-colors hover:bg-brand-teal-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2">
+                        Talk to us about this
+                        <span class="grid size-10 place-items-center rounded-full bg-white text-ink" aria-hidden="true">
+                            <x-icon name="arrow-up-right" class="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </span>
+                    </a>
+                    <button type="button" data-modal-close
+                            class="cursor-pointer rounded-full border border-slate-300 px-6 py-3 font-semibold text-ink transition hover:border-ink/40 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </template>
+    @endforeach
 </section>

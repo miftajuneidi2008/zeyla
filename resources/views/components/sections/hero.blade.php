@@ -57,7 +57,9 @@
         </div>
 
         {{-- Pixels resolving into circuit lines, echoing the Zeyla "Z" mark --}}
-        <div class="lg:col-span-5" aria-hidden="true">
+        <div class="relative lg:col-span-5" aria-hidden="true">
+                <canvas id="hero-ribbon" class="pointer-events-none absolute -inset-x-8 -inset-y-14 -z-10 h-[calc(100%+7rem)] w-[calc(100%+4rem)] sm:-inset-x-14 sm:w-[calc(100%+7rem)] lg:-inset-x-24 lg:-inset-y-20 lg:h-[calc(100%+10rem)] lg:w-[calc(100%+12rem)]"></canvas>
+
             <svg viewBox="0 0 560 420" class="mx-auto w-full max-w-lg" fill="none">
                 <path id="hero-arc" pathLength="1" stroke-dasharray="1" d="M20 385 C190 440 470 370 535 40"
                       stroke="#2563EB" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>

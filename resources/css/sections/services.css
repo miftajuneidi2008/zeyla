@@ -31,3 +31,29 @@
 @keyframes svc-spin  { to { transform: rotate(360deg); } }
 @keyframes svc-float { 50% { transform: translateY(-6px); } }
 @keyframes svc-blink { 50% { opacity: 0.2; } }
+
+/* Service detail modal: fades and rises in; the backdrop is dimmed and blurred */
+.svc-modal {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.svc-modal.is-open {
+    opacity: 1;
+    transform: none;
+}
+.svc-modal::backdrop {
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.svc-modal.is-open::backdrop {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-modal,
+    .svc-modal::backdrop {
+        transition: none;
+    }
+}

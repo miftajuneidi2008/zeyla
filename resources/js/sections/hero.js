@@ -1,6 +1,8 @@
 import gsap from "gsap";
+import { initHeroRibbon } from "./hero-ribbon";
 
 export function initHero() {
+    initHeroRibbon();
     const pixelLayer = document.getElementById("hero-pixels");
     if (!pixelLayer) return;
 

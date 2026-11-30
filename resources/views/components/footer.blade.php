@@ -24,7 +24,7 @@
                 <x-logo uid="foot" />
             </a>
             <p class="mt-6 max-w-xs text-base leading-relaxed text-slate-400">
-                {{ $site['tagline'] }} for government, NGOs, and private institutions.
+                A software company building websites, mobile apps, management systems, and AI automation that help organizations work faster.
             </p>
         </div>
 
