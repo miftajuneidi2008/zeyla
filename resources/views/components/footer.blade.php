@@ -10,6 +10,10 @@
         ['Contact',                $home . '#contact'],
     ];
 
+    if (\App\Models\Project::query()->exists()) {
+        array_splice($explore, 1, 0, [['Portfolios', $home . '#projects']]);
+    }
+
     $head = 'text-xs font-medium uppercase tracking-[0.16em] text-slate-400';
     $link = 'text-slate-300 transition-colors hover:text-white focus:outline-none focus-visible:text-white';
 @endphp

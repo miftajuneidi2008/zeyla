@@ -10,6 +10,11 @@
         ['contact', 'Contact',               $home . '#contact'],
     ];
 
+    // The projects section only exists once a project has been added, so the link only shows then
+    if (\App\Models\Project::query()->exists()) {
+        array_unshift($links, ['projects', 'Portfolios', $home . '#projects']);
+    }
+
     $linkClass = 'rounded-full px-4 py-2 text-[14.5px] font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal';
 @endphp
 

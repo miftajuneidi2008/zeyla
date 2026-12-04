@@ -69,6 +69,13 @@
                 @endif
             </a>
 
+            <a href="{{ route('dashboard.projects.index') }}"
+               @if (request()->routeIs('dashboard.projects.*')) aria-current="page" @endif
+               class="{{ $navItem }} {{ request()->routeIs('dashboard.projects.*') ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white' }}">
+                <x-admin.icon name="projects" />
+                <span class="flex-1">Projects</span>
+            </a>
+
             <a href="{{ route('dashboard.admins.index') }}"
                @if (request()->routeIs('dashboard.admins.*')) aria-current="page" @endif
                class="{{ $navItem }} {{ request()->routeIs('dashboard.admins.*') ? 'bg-white/10 text-white' : 'hover:bg-white/5 hover:text-white' }}">

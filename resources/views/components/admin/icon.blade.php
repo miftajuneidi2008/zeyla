@@ -16,6 +16,7 @@
         'bell'       => '<path d="M6 9a6 6 0 0112 0c0 5 2 6.5 2 6.5H4S6 14 6 9zM10 19a2 2 0 004 0"/>',
         'chevron-down' => '<path d="M6 9l6 6 6-6"/>',
         'check'      => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        'projects'   => '<path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
     ];
 @endphp
 
