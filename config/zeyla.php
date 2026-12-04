@@ -9,7 +9,7 @@ return [
 
     'email' => 'zeylatech@gmail.com',
     'phones' => ['0911173788', '0923505175', '0920181846', '0916609427'],
-    'address' => 'Kolfe Keranio, Addis Ababa, Ethiopia',
+    'address' => 'Addis Ababa, Ethiopia',
 
     'services' => [
         // Plan and build
