@@ -118,18 +118,22 @@
                         @endforeach
 
                         @if ($phones->count() > 2)
-                            <details class="group pt-1">
-                                <summary class="cursor-pointer list-none text-base font-medium text-brand-teal-dark underline decoration-2 underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal">
-                                    <span class="group-open:hidden">More numbers</span>
-                                    <span class="hidden group-open:inline">Fewer numbers</span>
-                                </summary>
-                                <div class="mt-2 space-y-1">
-                                    @foreach ($phones->slice(2) as $phone)
-                                        <a href="tel:{{ $tel($phone) }}" class="block {{ $link }}">{{ $phone }}</a>
-                                    @endforeach
-                                </div>
-                            </details>
-                        @endif
+    <div class="group/phones pt-1">
+        <input type="checkbox" id="phones-toggle" class="peer sr-only">
+
+        <div class="hidden space-y-1 group-has-[:checked]/phones:block">
+            @foreach ($phones->slice(2) as $phone)
+                <a href="tel:{{ $tel($phone) }}" class="block {{ $link }}">{{ $phone }}</a>
+            @endforeach
+        </div>
+
+        <label for="phones-toggle"
+               class="mt-2 inline-block cursor-pointer text-base font-medium text-brand-teal-dark underline decoration-2 underline-offset-4 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-teal">
+            <span class="group-has-[:checked]/phones:hidden">see more</span>
+            <span class="hidden group-has-[:checked]/phones:inline">hide</span>
+        </label>
+    </div>
+@endif
                     </dd>
                 </div>
             </div>
